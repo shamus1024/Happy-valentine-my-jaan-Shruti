@@ -137,6 +137,264 @@
             50% { opacity: 1; transform: scale(1); }
         }
 
+        /* Background Couple Scenes */
+        .bg-couples-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .bg-couple-scene {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.15;
+            filter: blur(1px);
+            animation: sceneFloat 20s ease-in-out infinite;
+        }
+
+        .bg-couple-scene .scene-emoji {
+            font-size: 60px;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.5));
+        }
+
+        .bg-couple-scene .scene-hearts {
+            display: flex;
+            gap: 5px;
+            margin-top: -10px;
+            animation: heartsPopUp 2s ease-in-out infinite;
+        }
+
+        .bg-couple-scene .scene-hearts span {
+            font-size: 16px;
+            animation: heartFloat 1.5s ease-in-out infinite;
+        }
+
+        .bg-couple-scene .scene-hearts span:nth-child(2) { animation-delay: 0.3s; }
+        .bg-couple-scene .scene-hearts span:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes sceneFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            25% { transform: translateY(-20px) rotate(2deg); }
+            50% { transform: translateY(-10px) rotate(-1deg); }
+            75% { transform: translateY(-25px) rotate(1deg); }
+        }
+
+        @keyframes heartsPopUp {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.2); }
+        }
+
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(-8px); opacity: 1; }
+        }
+
+        /* Proposal Scene - Boy Kneeling */
+        .proposal-scene {
+            position: absolute;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            opacity: 0.2;
+            animation: proposalFloat 15s ease-in-out infinite;
+        }
+
+        .proposal-boy {
+            font-size: 50px;
+            transform: scaleX(-1);
+            animation: boyKneel 3s ease-in-out infinite;
+        }
+
+        .proposal-girl {
+            font-size: 50px;
+            animation: girlReact 3s ease-in-out infinite;
+        }
+
+        .proposal-ring {
+            position: absolute;
+            font-size: 25px;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: ringSparkle 1.5s ease-in-out infinite;
+        }
+
+        .proposal-hearts {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .proposal-hearts span {
+            font-size: 20px;
+            animation: proposalHeartRise 2s ease-out infinite;
+        }
+
+        .proposal-hearts span:nth-child(1) { animation-delay: 0s; }
+        .proposal-hearts span:nth-child(2) { animation-delay: 0.4s; }
+        .proposal-hearts span:nth-child(3) { animation-delay: 0.8s; }
+
+        @keyframes proposalFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes boyKneel {
+            0%, 100% { transform: scaleX(-1) translateY(0); }
+            50% { transform: scaleX(-1) translateY(-5px); }
+        }
+
+        @keyframes girlReact {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(-3deg); }
+            75% { transform: translateY(-3px) rotate(3deg); }
+        }
+
+        @keyframes ringSparkle {
+            0%, 100% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 5px gold); }
+            50% { transform: translateX(-50%) scale(1.3); filter: drop-shadow(0 0 15px gold); }
+        }
+
+        @keyframes proposalHeartRise {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            50% { transform: translateY(-20px) scale(1); opacity: 1; }
+            100% { transform: translateY(-40px) scale(0.8); opacity: 0; }
+        }
+
+        /* Walking Couple */
+        .walking-couple {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            opacity: 0.15;
+            animation: walkAcross 30s linear infinite;
+        }
+
+        .walking-couple .couple-emoji {
+            font-size: 45px;
+            animation: walkBounce 0.5s ease-in-out infinite;
+        }
+
+        .walking-couple .walk-hearts {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .walking-couple .walk-hearts span {
+            font-size: 14px;
+            animation: trailHeart 2s ease-out infinite;
+        }
+
+        @keyframes walkAcross {
+            0% { left: -100px; }
+            100% { left: calc(100% + 100px); }
+        }
+
+        @keyframes walkBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes trailHeart {
+            0% { opacity: 1; transform: translateY(0) translateX(0); }
+            100% { opacity: 0; transform: translateY(-30px) translateX(-20px); }
+        }
+
+        /* Dancing Couple */
+        .dancing-couple {
+            position: absolute;
+            opacity: 0.18;
+            animation: danceFloat 8s ease-in-out infinite;
+        }
+
+        .dancing-couple .dance-emoji {
+            font-size: 55px;
+            animation: danceSpin 4s ease-in-out infinite;
+        }
+
+        .dancing-couple .music-notes {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .dancing-couple .music-notes span {
+            font-size: 18px;
+            animation: noteFloat 2s ease-in-out infinite;
+        }
+
+        .dancing-couple .music-notes span:nth-child(2) { animation-delay: 0.5s; }
+        .dancing-couple .music-notes span:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes danceFloat {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+
+        @keyframes danceSpin {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        @keyframes noteFloat {
+            0%, 100% { transform: translateY(0) rotate(-10deg); opacity: 0.7; }
+            50% { transform: translateY(-15px) rotate(10deg); opacity: 1; }
+        }
+
+        /* Hugging Couple */
+        .hugging-couple {
+            position: absolute;
+            opacity: 0.16;
+            animation: hugFloat 10s ease-in-out infinite;
+        }
+
+        .hugging-couple .hug-emoji {
+            font-size: 50px;
+            animation: hugPulse 2s ease-in-out infinite;
+        }
+
+        .hugging-couple .hug-sparkles {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hugging-couple .hug-sparkles span {
+            font-size: 16px;
+            animation: sparkleRotate 3s linear infinite;
+        }
+
+        @keyframes hugFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+
+        @keyframes hugPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes sparkleRotate {
+            0% { transform: rotate(0deg) translateX(30px); }
+            100% { transform: rotate(360deg) translateX(30px); }
+        }
+
         /* Main Card - Futuristic Glassmorphism */
         .card {
             background: rgba(255, 255, 255, 0.05);
@@ -464,6 +722,9 @@
     <!-- Sparkle Particles -->
     <div class="particles-container" id="particlesContainer"></div>
 
+    <!-- Background Couple Scenes -->
+    <div class="bg-couples-container" id="bgCouplesContainer"></div>
+
     <!-- Main Card -->
     <div class="card" id="mainCard">
         <div class="couple-container">
@@ -493,7 +754,7 @@
         <h1>🎉 She Said YES! 🎉</h1>
         <p>You just made me the happiest person in the entire universe! My heart is doing backflips right now! 💕</p>
         <div class="love-message">
-            <p>Every moment with you feels like a beautiful dream I never want to wake up from. Thank you for being my forever Valentine! 💝</p>
+            <p>Every moment with you feels like a beautiful dream I never want to wake up from. Thank you for being my forever Valentine! MY GOLU 💝</p>
         </div>
         <div class="celebration-couple">💑</div>
     </div>
@@ -715,10 +976,136 @@
             }, 200);
         }
 
+        // Create background couple scenes
+        function createBackgroundCouples() {
+            const container = document.getElementById('bgCouplesContainer');
+            
+            // Proposal scenes at different positions
+            const proposalPositions = [
+                { left: '5%', top: '20%', delay: '0s' },
+                { left: '85%', top: '70%', delay: '5s' },
+                { left: '10%', top: '75%', delay: '10s' },
+                { left: '80%', top: '15%', delay: '7s' }
+            ];
+            
+            proposalPositions.forEach((pos, i) => {
+                const scene = document.createElement('div');
+                scene.className = 'proposal-scene';
+                scene.style.left = pos.left;
+                scene.style.top = pos.top;
+                scene.style.animationDelay = pos.delay;
+                scene.innerHTML = `
+                    <div class="proposal-hearts">
+                        <span>💕</span>
+                        <span>💖</span>
+                        <span>💗</span>
+                    </div>
+                    <span class="proposal-boy">🧎</span>
+                    <span class="proposal-girl">👩</span>
+                    <span class="proposal-ring">💍</span>
+                `;
+                container.appendChild(scene);
+            });
+            
+            // Dancing couples
+            const dancePositions = [
+                { left: '75%', top: '40%', delay: '0s' },
+                { left: '15%', top: '45%', delay: '4s' }
+            ];
+            
+            dancePositions.forEach((pos) => {
+                const dance = document.createElement('div');
+                dance.className = 'dancing-couple';
+                dance.style.left = pos.left;
+                dance.style.top = pos.top;
+                dance.style.animationDelay = pos.delay;
+                dance.innerHTML = `
+                    <div class="music-notes">
+                        <span>🎵</span>
+                        <span>🎶</span>
+                        <span>💫</span>
+                    </div>
+                    <span class="dance-emoji">💃🕺</span>
+                `;
+                container.appendChild(dance);
+            });
+            
+            // Hugging couples
+            const hugPositions = [
+                { left: '90%', top: '50%', delay: '2s' },
+                { left: '3%', top: '55%', delay: '6s' }
+            ];
+            
+            hugPositions.forEach((pos) => {
+                const hug = document.createElement('div');
+                hug.className = 'hugging-couple';
+                hug.style.left = pos.left;
+                hug.style.top = pos.top;
+                hug.style.animationDelay = pos.delay;
+                hug.innerHTML = `
+                    <div class="hug-sparkles">
+                        <span>✨</span>
+                    </div>
+                    <span class="hug-emoji">🫂</span>
+                `;
+                container.appendChild(hug);
+            });
+            
+            // Walking couples that move across screen
+            function createWalkingCouple() {
+                const walk = document.createElement('div');
+                walk.className = 'walking-couple';
+                walk.style.top = (20 + Math.random() * 60) + '%';
+                walk.style.animationDuration = (25 + Math.random() * 15) + 's';
+                walk.innerHTML = `
+                    <div class="walk-hearts">
+                        <span>💕</span>
+                    </div>
+                    <span class="couple-emoji">👫</span>
+                `;
+                container.appendChild(walk);
+                
+                setTimeout(() => walk.remove(), 40000);
+            }
+            
+            // Create initial walking couples
+            createWalkingCouple();
+            setTimeout(createWalkingCouple, 10000);
+            
+            // Keep creating walking couples
+            setInterval(createWalkingCouple, 20000);
+            
+            // Cute couple scenes floating around
+            const coupleScenes = [
+                { emoji: '💑', left: '8%', top: '30%' },
+                { emoji: '👩‍❤️‍👨', left: '88%', top: '25%' },
+                { emoji: '💏', left: '92%', top: '60%' },
+                { emoji: '👫', left: '6%', top: '65%' }
+            ];
+            
+            coupleScenes.forEach((scene, i) => {
+                const el = document.createElement('div');
+                el.className = 'bg-couple-scene';
+                el.style.left = scene.left;
+                el.style.top = scene.top;
+                el.style.animationDelay = (i * 3) + 's';
+                el.innerHTML = `
+                    <span class="scene-emoji">${scene.emoji}</span>
+                    <div class="scene-hearts">
+                        <span>💕</span>
+                        <span>💖</span>
+                        <span>💗</span>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+        }
+
         // Initialize
         createOrbs();
         createFloatingHearts();
         createParticles();
+        createBackgroundCouples();
     </script>
 </body>
 </html>
